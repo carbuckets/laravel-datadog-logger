@@ -156,9 +156,15 @@ class DataDogApiHandler extends AbstractProcessingHandler
      */
     private function getTags(): string
     {
-        $envString = env('DATADOG_ENVIRONMENT', app()->environment());
+        $environment = env('DATADOG_ENVIRONMENT', app()->environment());
+        $version = env('DD_VERSION', null);
 
-        return 'env:'.$envString;
+        $tags = [
+            "version:{$version}",
+            "env:{$environment}",
+        ];
+
+        return join(',', $tags);
     }
 
     /**
