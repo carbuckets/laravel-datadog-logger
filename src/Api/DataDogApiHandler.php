@@ -122,8 +122,8 @@ class DataDogApiHandler extends AbstractProcessingHandler
             $body['weelz.tenant'] = $record->context['tenant'];
         }
 
-        if (isset($record->context['dd_trace'])) {
-            $body['extra']['dd'] = $record->context['dd_trace'];
+        if (isset($record->context['extra']['dd'])) {
+            $body['extra']['dd'] = $record->context['extra']['dd'];
         } elseif (function_exists('\DDTrace\current_context')) {
             $dd_trace = \DDTrace\current_context();
             $body['extra']['dd'] = [
